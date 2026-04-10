@@ -1,0 +1,1281 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberAI Academy — Seguridad e IA para Profesionales</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c-bg:#0a0e1a;--c-bg2:#111827;--c-bg3:#1a2235;--c-surface:#1e2a3d;
+  --c-accent:#00d4ff;--c-accent2:#7c3aed;--c-accent3:#10b981;
+  --c-text:#e2e8f0;--c-muted:#94a3b8;--c-border:#2d3748;
+  --c-danger:#ef4444;--c-warn:#f59e0b;
+  --font:'Inter',system-ui,sans-serif;
+  --r:10px;--r-lg:16px;
+}
+body{background:var(--c-bg);color:var(--c-text);font-family:var(--font);font-size:15px;line-height:1.6;overflow-x:hidden}
+a{color:var(--c-accent);text-decoration:none}
+
+/* LAYOUT */
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.grid-3{grid-template-columns:1fr 1fr}.grid-4{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+
+/* NAV */
+nav{background:rgba(10,14,26,.95);border-bottom:1px solid var(--c-border);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--c-text)}
+.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--c-accent),var(--c-accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--c-muted);font-size:14px;transition:color .2s}
+.nav-links a:hover{color:var(--c-text)}
+.nav-actions{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;border:none;font-family:var(--font)}
+.btn-ghost{background:transparent;border:1px solid var(--c-border);color:var(--c-text)}
+.btn-ghost:hover{border-color:var(--c-accent);color:var(--c-accent)}
+.btn-primary{background:linear-gradient(135deg,var(--c-accent),#0099cc);color:#000;font-weight:600}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-lg{padding:13px 28px;font-size:15px;border-radius:10px}
+.btn-purple{background:linear-gradient(135deg,var(--c-accent2),#5b21b6);color:#fff}
+.btn-green{background:linear-gradient(135deg,var(--c-accent3),#059669);color:#fff}
+
+/* SECTIONS */
+section{padding:72px 0}
+.section-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);color:var(--c-accent);font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;margin-bottom:16px;letter-spacing:.5px;text-transform:uppercase}
+.section-title{font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1.2;margin-bottom:14px}
+.section-sub{color:var(--c-muted);font-size:16px;max-width:580px;line-height:1.7}
+.text-center{text-align:center}
+.text-center .section-sub{margin:0 auto}
+
+/* HERO */
+.hero{min-height:88vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:80px 0}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,212,255,.06) 0%,transparent 70%),radial-gradient(ellipse 60% 50% at 80% 50%,rgba(124,58,237,.05) 0%,transparent 60%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 0%,transparent 80%)}
+.hero-content{position:relative;z-index:1;max-width:680px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.15);border-radius:40px;padding:8px 16px;margin-bottom:28px;font-size:13px;color:var(--c-muted)}
+.hero-badge span{background:var(--c-accent3);color:#000;border-radius:12px;padding:2px 8px;font-weight:700;font-size:11px}
+.hero-title{font-size:clamp(32px,5vw,58px);font-weight:800;line-height:1.1;margin-bottom:20px;letter-spacing:-1px}
+.hero-title .grad{background:linear-gradient(135deg,var(--c-accent),var(--c-accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{font-size:17px;color:var(--c-muted);margin-bottom:36px;line-height:1.75;max-width:540px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap}
+.stat-item .num{font-size:26px;font-weight:800;color:var(--c-text)}
+.stat-item .label{font-size:12px;color:var(--c-muted);margin-top:2px}
+.stat-divider{width:1px;background:var(--c-border);align-self:stretch}
+.hero-visual{position:relative;z-index:1}
+
+/* TRUST BAR */
+.trust-bar{background:var(--c-bg2);border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border);padding:28px 0}
+.trust-inner{display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:center}
+.trust-label{font-size:12px;color:var(--c-muted);text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.trust-logos{display:flex;gap:32px;align-items:center;flex-wrap:wrap;justify-content:center}
+.trust-logo{font-size:13px;font-weight:600;color:var(--c-muted);opacity:.6;letter-spacing:.3px}
+
+/* CARDS */
+.card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-lg);padding:20px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(0,212,255,.3);transform:translateY(-2px)}
+.card-feature{padding:28px}
+
+/* COURSE CARD */
+.course-card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-lg);overflow:hidden;transition:all .2s;cursor:pointer}
+.course-card:hover{border-color:rgba(0,212,255,.35);transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,212,255,.08)}
+.course-thumb{height:148px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.course-thumb .icon{font-size:52px;filter:grayscale(0)}
+.cc-body{padding:18px}
+.course-tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;margin-bottom:10px}
+.tag-cyber{background:rgba(0,212,255,.12);color:var(--c-accent);border:1px solid rgba(0,212,255,.2)}
+.tag-ai{background:rgba(124,58,237,.15);color:#a78bfa;border:1px solid rgba(124,58,237,.25)}
+.tag-new{background:rgba(16,185,129,.12);color:var(--c-accent3);border:1px solid rgba(16,185,129,.2)}
+.course-title{font-weight:600;font-size:15px;margin-bottom:6px;line-height:1.4}
+.course-meta{display:flex;gap:14px;color:var(--c-muted);font-size:12px;margin-bottom:14px}
+.meta-item{display:flex;align-items:center;gap:4px}
+.stars{color:#f59e0b;font-size:13px;letter-spacing:1px}
+.price-row{display:flex;align-items:center;justify-content:space-between}
+.price{font-size:20px;font-weight:700;color:var(--c-text)}
+.price-old{font-size:13px;color:var(--c-muted);text-decoration:line-through;margin-left:6px}
+.badge-discount{background:rgba(239,68,68,.15);color:#fca5a5;font-size:11px;padding:2px 7px;border-radius:4px;font-weight:600}
+
+/* TABS */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:32px}
+.tab{background:var(--c-surface);border:1px solid var(--c-border);border-radius:8px;padding:8px 18px;font-size:13px;cursor:pointer;color:var(--c-muted);transition:all .2s;font-family:var(--font)}
+.tab.active{background:rgba(0,212,255,.1);border-color:var(--c-accent);color:var(--c-accent)}
+.tab:hover:not(.active){border-color:var(--c-muted);color:var(--c-text)}
+
+/* FEATURE LIST */
+.feature-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px;flex-shrink:0}
+.fi-cyan{background:rgba(0,212,255,.1)}
+.fi-purple{background:rgba(124,58,237,.12)}
+.fi-green{background:rgba(16,185,129,.1)}
+.fi-amber{background:rgba(245,158,11,.1)}
+
+/* PROGRESS / DASHBOARD */
+.prog-bar-bg{background:var(--c-bg3);border-radius:6px;height:7px;overflow:hidden}
+.prog-bar{background:linear-gradient(90deg,var(--c-accent),var(--c-accent2));border-radius:6px;height:100%;transition:width 1s ease}
+
+/* TESTIMONIAL */
+.testi-card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-lg);padding:24px}
+.testi-stars{color:#f59e0b;font-size:14px;margin-bottom:12px}
+.testi-text{font-size:14px;color:var(--c-muted);line-height:1.7;margin-bottom:18px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+
+/* PRICING */
+.pricing-card{background:var(--c-surface);border:2px solid var(--c-border);border-radius:20px;padding:32px;transition:all .2s;position:relative}
+.pricing-card.featured{border-color:var(--c-accent);background:linear-gradient(135deg,rgba(0,212,255,.04),var(--c-surface))}
+.pricing-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--c-accent),var(--c-accent2));color:#000;font-size:11px;font-weight:700;padding:4px 16px;border-radius:20px;white-space:nowrap}
+.price-big{font-size:44px;font-weight:800;line-height:1;margin:16px 0 6px}
+.price-period{font-size:14px;color:var(--c-muted);margin-bottom:24px}
+.feature-list li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--c-muted);margin-bottom:11px;list-style:none}
+.feature-list .ok{color:var(--c-accent3)}
+.feature-list .no{color:var(--c-border);text-decoration:line-through}
+
+/* ACCORDION */
+.accord-item{border:1px solid var(--c-border);border-radius:var(--r);margin-bottom:8px;overflow:hidden}
+.accord-head{background:var(--c-surface);padding:16px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;transition:background .2s}
+.accord-head:hover{background:var(--c-bg3)}
+.accord-body{background:var(--c-bg2);padding:0 20px;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;font-size:14px;color:var(--c-muted);line-height:1.7}
+.accord-body.open{max-height:300px;padding:16px 20px}
+.accord-icon{transition:transform .3s;font-size:18px;color:var(--c-muted)}
+.accord-icon.open{transform:rotate(45deg)}
+
+/* BREADCRUMB / DETAIL */
+.detail-hero{background:var(--c-bg2);border-bottom:1px solid var(--c-border);padding:60px 0 48px}
+.detail-layout{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:start}
+@media(max-width:900px){.detail-layout{grid-template-columns:1fr}}
+.sticky-card{position:sticky;top:80px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-lg);overflow:hidden}
+.sticky-card-body{padding:24px}
+.sticky-img{height:180px;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);display:flex;align-items:center;justify-content:center;font-size:72px}
+
+/* QUIZ */
+.quiz-wrap{background:var(--c-bg2);border:1px solid var(--c-border);border-radius:var(--r-lg);padding:28px}
+.quiz-option{background:var(--c-surface);border:1px solid var(--c-border);border-radius:8px;padding:13px 16px;margin-bottom:8px;cursor:pointer;font-size:14px;transition:all .2s;display:flex;align-items:center;gap:10px}
+.quiz-option:hover{border-color:var(--c-accent);color:var(--c-text)}
+.quiz-option.correct{border-color:var(--c-accent3);background:rgba(16,185,129,.1);color:var(--c-accent3)}
+.quiz-option.wrong{border-color:var(--c-danger);background:rgba(239,68,68,.08);color:#fca5a5}
+.quiz-radio{width:16px;height:16px;border-radius:50%;border:2px solid var(--c-border);flex-shrink:0;transition:all .2s}
+
+/* FORM */
+.form-group{margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:500;color:var(--c-muted);margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--c-bg3);border:1px solid var(--c-border);border-radius:8px;padding:11px 14px;color:var(--c-text);font-size:14px;font-family:var(--font);transition:border-color .2s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--c-accent);box-shadow:0 0 0 3px rgba(0,212,255,.08)}
+.checkbox-row{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--c-muted)}
+.checkbox-row input[type=checkbox]{width:auto;width:16px;height:16px;cursor:pointer}
+
+/* BLOG */
+.blog-card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-lg);overflow:hidden;transition:all .2s}
+.blog-card:hover{border-color:rgba(0,212,255,.3);transform:translateY(-2px)}
+.blog-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+.blog-body{padding:18px}
+.blog-tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--c-accent);margin-bottom:8px}
+.blog-title{font-size:15px;font-weight:600;line-height:1.4;margin-bottom:8px}
+.blog-excerpt{font-size:13px;color:var(--c-muted);line-height:1.6;margin-bottom:14px}
+.blog-foot{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--c-muted)}
+
+/* DASHBOARD */
+.dash-layout{display:grid;grid-template-columns:220px 1fr;gap:20px}
+@media(max-width:700px){.dash-layout{grid-template-columns:1fr}}
+.dash-sidebar{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-lg);padding:20px}
+.dash-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--c-muted);font-size:14px;margin-bottom:4px;transition:all .2s}
+.dash-nav a:hover,.dash-nav a.active{background:rgba(0,212,255,.08);color:var(--c-accent)}
+.cert-badge{background:linear-gradient(135deg,var(--c-bg),#1a2235);border:2px solid var(--c-warn);border-radius:12px;padding:16px 20px;text-align:center;position:relative;overflow:hidden}
+.cert-badge::before{content:'';position:absolute;top:-30px;right:-30px;width:80px;height:80px;background:rgba(245,158,11,.08);border-radius:50%}
+
+/* CHECKOUT STEPS */
+.steps{display:flex;gap:0;margin-bottom:32px}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.step:not(:last-child)::after{content:'';position:absolute;top:18px;left:50%;width:100%;height:2px;background:var(--c-border);z-index:0}
+.step-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border:2px solid var(--c-border);background:var(--c-bg2);position:relative;z-index:1;transition:all .3s}
+.step-num.done{background:var(--c-accent3);border-color:var(--c-accent3);color:#000}
+.step-num.active{background:var(--c-accent);border-color:var(--c-accent);color:#000}
+.step-label{font-size:12px;color:var(--c-muted);margin-top:6px;text-align:center}
+
+/* FOOTER */
+footer{background:var(--c-bg2);border-top:1px solid var(--c-border);padding:60px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+@media(max-width:800px){.footer-grid{grid-template-columns:1fr 1fr}}
+.footer-brand p{color:var(--c-muted);font-size:14px;margin-top:12px;line-height:1.7;max-width:280px}
+.footer-col h4{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--c-muted);margin-bottom:14px}
+.footer-col a{display:block;color:var(--c-muted);font-size:14px;margin-bottom:8px;transition:color .2s}
+.footer-col a:hover{color:var(--c-text)}
+.footer-bottom{border-top:1px solid var(--c-border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;font-size:13px;color:var(--c-muted);gap:12px;flex-wrap:wrap}
+
+/* TABS CONTENT */
+.tab-panel{display:none}.tab-panel.active{display:block}
+.alert{background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.2);border-radius:8px;padding:14px 16px;font-size:13px;color:var(--c-accent);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+
+/* MISC */
+.divider{height:1px;background:var(--c-border);margin:40px 0}
+.chip{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:500;background:var(--c-bg3);border:1px solid var(--c-border);color:var(--c-muted);margin:3px}
+.text-accent{color:var(--c-accent)}
+.text-green{color:var(--c-accent3)}
+.text-muted{color:var(--c-muted)}
+.text-sm{font-size:13px}
+.fw-7{font-weight:700}
+.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}.mt-32{margin-top:32px}.mt-48{margin-top:48px}
+.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}.mb-24{margin-bottom:24px}
+.flex{display:flex}.flex-center{display:flex;align-items:center}.gap-8{gap:8px}.gap-12{gap:12px}.gap-16{gap:16px}.gap-24{gap:24px}
+.justify-between{justify-content:space-between}
+.w-full{width:100%}
+.hidden{display:none}
+
+/* SECURITY BADGE ROW */
+.sec-badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.sec-badge{display:flex;align-items:center;gap:6px;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.15);border-radius:6px;padding:6px 12px;font-size:12px;color:var(--c-accent3)}
+
+/* PAYMENT ICONS */
+.pay-icons{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pay-icon{background:var(--c-bg3);border:1px solid var(--c-border);border-radius:6px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--c-muted)}
+
+/* MODAL OVERLAY (no fixed positioning) */
+.modal-wrap{background:rgba(0,0,0,.7);border-radius:var(--r-lg);padding:28px;margin-top:20px;display:none}
+.modal-wrap.open{display:block}
+.modal-inner{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-lg);padding:28px;max-width:480px;margin:0 auto}
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">
+      <div class="logo-icon">🛡️</div>
+      <span>CyberAI <span style="color:var(--c-accent)">Academy</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#" onclick="showSection('home')">Inicio</a>
+      <a href="#" onclick="showSection('courses')">Cursos</a>
+      <a href="#" onclick="showSection('blog')">Blog</a>
+      <a href="#" onclick="showSection('dashboard')">Dashboard</a>
+      <a href="#" onclick="showSection('about')">Nosotros</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="showSection('login')">Iniciar sesión</button>
+      <button class="btn btn-primary" onclick="showSection('register')">Empezar gratis</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HOME ========== -->
+<div id="sec-home" class="tab-panel active">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>NUEVO</span>
+        Cursos actualizados 2025 con laboratorios reales
+      </div>
+      <h1 class="hero-title">
+        Domina la <span class="grad">Ciberseguridad</span><br>e <span class="grad">Inteligencia Artificial</span>
+      </h1>
+      <p class="hero-desc">Programas de nivel intermedio diseñados por expertos de la industria. Aprende con laboratorios prácticos, casos reales y obtén certificaciones reconocidas globalmente.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" onclick="showSection('courses')">🚀 Ver catálogo de cursos</button>
+        <button class="btn btn-ghost btn-lg" onclick="playDemo()">▶ Ver demo gratis</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="num">12,400+</div><div class="label">Estudiantes activos</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat-item"><div class="num">98%</div><div class="label">Tasa de satisfacción</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat-item"><div class="num">48</div><div class="label">Cursos disponibles</div></div>
+      </div>
+    </div>
+    <!-- HERO VISUAL: mini dashboard -->
+    <div class="hero-visual">
+      <div style="background:var(--c-surface);border:1px solid var(--c-border);border-radius:20px;padding:20px;position:relative">
+        <div style="font-size:12px;color:var(--c-muted);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">
+          <span>📊 Tu progreso esta semana</span>
+          <span style="color:var(--c-accent3)">+23% ↑</span>
+        </div>
+        <!-- Mini course progress list -->
+        <div style="margin-bottom:14px">
+          <div class="flex-center justify-between mb-8"><span style="font-size:13px">Ethical Hacking Avanzado</span><span style="font-size:13px;color:var(--c-accent)">78%</span></div>
+          <div class="prog-bar-bg"><div class="prog-bar" id="pb1" style="width:0%"></div></div>
+        </div>
+        <div style="margin-bottom:14px">
+          <div class="flex-center justify-between mb-8"><span style="font-size:13px">Machine Learning para Seguridad</span><span style="font-size:13px;color:var(--c-accent)">45%</span></div>
+          <div class="prog-bar-bg"><div class="prog-bar" id="pb2" style="width:0%;background:linear-gradient(90deg,var(--c-accent2),#c084fc)"></div></div>
+        </div>
+        <div style="margin-bottom:20px">
+          <div class="flex-center justify-between mb-8"><span style="font-size:13px">Análisis de Malware</span><span style="font-size:13px;color:var(--c-accent)">92%</span></div>
+          <div class="prog-bar-bg"><div class="prog-bar" id="pb3" style="width:0%;background:linear-gradient(90deg,var(--c-accent3),#34d399)"></div></div>
+        </div>
+        <!-- Achievement badges -->
+        <div style="background:var(--c-bg3);border-radius:10px;padding:14px;display:flex;gap:12px;align-items:center">
+          <span style="font-size:32px">🏆</span>
+          <div>
+            <div style="font-size:13px;font-weight:600">Logro desbloqueado</div>
+            <div style="font-size:12px;color:var(--c-warn)">Streak de 14 días — ¡Sigue así!</div>
+          </div>
+        </div>
+        <!-- Floating notification -->
+        <div style="position:absolute;top:-16px;right:-16px;background:var(--c-bg);border:1px solid rgba(16,185,129,.4);border-radius:10px;padding:10px 14px;font-size:12px;display:flex;align-items:center;gap:8px">
+          <span style="color:var(--c-accent3)">✓</span>
+          <span>Nuevo certificado disponible</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="container trust-inner">
+    <span class="trust-label">Confían en nosotros:</span>
+    <div class="trust-logos">
+      <span class="trust-logo">GOOGLE CLOUD</span>
+      <span class="trust-logo">MICROSOFT</span>
+      <span class="trust-logo">AMAZON AWS</span>
+      <span class="trust-logo">IBM SECURITY</span>
+      <span class="trust-logo">CISCO</span>
+      <span class="trust-logo">FORTINET</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES / WHY US -->
+<section style="padding:72px 0;background:var(--c-bg2)">
+  <div class="container">
+    <div class="text-center mb-24">
+      <div class="section-tag">🎯 Por qué elegirnos</div>
+      <h2 class="section-title">Formación diseñada para<br>impacto real</h2>
+      <p class="section-sub">No solo teoría — entornos de laboratorio, mentorías y una comunidad activa de profesionales.</p>
+    </div>
+    <div class="grid-4 mt-32">
+      <div class="card card-feature">
+        <div class="feature-icon fi-cyan">🔬</div>
+        <div style="font-weight:600;margin-bottom:8px">Labs interactivos</div>
+        <div style="font-size:13px;color:var(--c-muted);line-height:1.7">Entornos virtuales reales con Kali Linux, SIEM, honeypots y máquinas vulnerables para practicar.</div>
+      </div>
+      <div class="card card-feature">
+        <div class="feature-icon fi-purple">🤖</div>
+        <div style="font-weight:600;margin-bottom:8px">IA aplicada a seguridad</div>
+        <div style="font-size:13px;color:var(--c-muted);line-height:1.7">Aprende a usar modelos de ML para detección de amenazas, análisis de anomalías y respuesta automática.</div>
+      </div>
+      <div class="card card-feature">
+        <div class="feature-icon fi-green">🏅</div>
+        <div style="font-weight:600;margin-bottom:8px">Certificaciones válidas</div>
+        <div style="font-size:13px;color:var(--c-muted);line-height:1.7">Certificados compatibles con OSCP, CEH, CISSP y verificables en LinkedIn mediante blockchain.</div>
+      </div>
+      <div class="card card-feature">
+        <div class="feature-icon fi-amber">👥</div>
+        <div style="font-weight:600;margin-bottom:8px">Mentoría experta</div>
+        <div style="font-size:13px;color:var(--c-muted);line-height:1.7">Sesiones semanales en vivo con instructores con 10+ años en Red Team, Blue Team y MLOps.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED COURSES (preview en home) -->
+<section style="padding:72px 0">
+  <div class="container">
+    <div class="flex-center justify-between mb-24" style="flex-wrap:wrap;gap:16px">
+      <div>
+        <div class="section-tag">📚 Cursos destacados</div>
+        <h2 class="section-title mb-8">Los más populares ahora</h2>
+      </div>
+      <button class="btn btn-ghost" onclick="showSection('courses')">Ver todos los cursos →</button>
+    </div>
+    <div class="grid-3">
+      <!-- Card 1 -->
+      <div class="course-card" onclick="showSection('course-detail')">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#0f2027,#203a43)"><span class="icon">🔴</span><div style="position:absolute;top:12px;right:12px;background:rgba(239,68,68,.2);border:1px solid var(--c-danger);border-radius:4px;font-size:11px;padding:2px 8px;color:#fca5a5">BESTSELLER</div></div>
+        <div class="cc-body">
+          <span class="course-tag tag-cyber">Ciberseguridad</span>
+          <div class="course-title">Ethical Hacking Avanzado: Red Team Profesional</div>
+          <div style="font-size:13px;color:var(--c-muted);margin-bottom:10px">por Carlos Mendoza · OSCP</div>
+          <div class="course-meta">
+            <span class="meta-item"><span class="stars">★★★★★</span> 4.9</span>
+            <span class="meta-item">⏱ 42h</span>
+            <span class="meta-item">🎓 Intermedio</span>
+          </div>
+          <div class="price-row">
+            <div><span class="price">$89</span><span class="price-old">$149</span></div>
+            <span class="badge-discount">-40%</span>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="course-card" onclick="showSection('course-detail')">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#1a0533,#2d1b69)"><span class="icon">🤖</span><div style="position:absolute;top:12px;right:12px" ><span class="course-tag tag-new">NUEVO</span></div></div>
+        <div class="cc-body">
+          <span class="course-tag tag-ai">Inteligencia Artificial</span>
+          <div class="course-title">Machine Learning para Detección de Amenazas</div>
+          <div style="font-size:13px;color:var(--c-muted);margin-bottom:10px">por Ana Torres · PhD ML</div>
+          <div class="course-meta">
+            <span class="meta-item"><span class="stars">★★★★★</span> 4.8</span>
+            <span class="meta-item">⏱ 38h</span>
+            <span class="meta-item">🎓 Intermedio</span>
+          </div>
+          <div class="price-row">
+            <div><span class="price">$99</span><span class="price-old">$179</span></div>
+            <span class="badge-discount">-45%</span>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="course-card" onclick="showSection('course-detail')">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#0d2b1e,#0f4c34)"><span class="icon">🛡️</span></div>
+        <div class="cc-body">
+          <span class="course-tag tag-cyber">Ciberseguridad</span>
+          <div class="course-title">SOC Analyst: Blue Team & Respuesta a Incidentes</div>
+          <div style="font-size:13px;color:var(--c-muted);margin-bottom:10px">por Luis García · CISSP</div>
+          <div class="course-meta">
+            <span class="meta-item"><span class="stars">★★★★☆</span> 4.7</span>
+            <span class="meta-item">⏱ 35h</span>
+            <span class="meta-item">🎓 Intermedio</span>
+          </div>
+          <div class="price-row">
+            <div><span class="price">$79</span><span class="price-old">$129</span></div>
+            <span class="badge-discount">-39%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="padding:72px 0;background:var(--c-bg2)">
+  <div class="container">
+    <div class="text-center mb-24">
+      <div class="section-tag">💬 Testimonios</div>
+      <h2 class="section-title">Lo que dicen nuestros estudiantes</h2>
+    </div>
+    <div class="grid-3">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"En 6 meses pasé de sysadmin a Security Engineer. Los labs de Red Team son exactamente lo que necesitas para preparar el OSCP. Brutal."</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:rgba(0,212,255,.15);color:var(--c-accent)">MR</div>
+          <div><div style="font-weight:600;font-size:14px">Miguel Rodríguez</div><div style="font-size:12px;color:var(--c-muted)">Security Engineer @ Deloitte</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"El curso de ML para Seguridad me abrió una rama completamente nueva. Ahora lidero el equipo de threat intelligence con modelos que construí aquí."</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:rgba(124,58,237,.15);color:#a78bfa">SP</div>
+          <div><div style="font-weight:600;font-size:14px">Sofía Paredes</div><div style="font-size:12px;color:var(--c-muted)">ML Security Lead @ Banco Santander</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Contenido actualizado constantemente, comunidad activa en Discord y mentorías reales. Nada de cursos grabados hace 5 años. Muy recomendable."</p>
+        <div class="testi-author">
+          <div class="avatar" style="background:rgba(16,185,129,.12);color:var(--c-accent3)">DV</div>
+          <div><div style="font-weight:600;font-size:14px">Diego Vargas</div><div style="font-size:12px;color:var(--c-muted)">Pentester Freelance · CEH</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section style="padding:72px 0">
+  <div class="container">
+    <div class="text-center mb-24">
+      <div class="section-tag">💰 Planes</div>
+      <h2 class="section-title">Precio transparente, valor máximo</h2>
+      <p class="section-sub">Sin costos ocultos. Cancela cuando quieras.</p>
+    </div>
+    <div class="grid-3" style="max-width:860px;margin:0 auto">
+      <div class="pricing-card">
+        <div style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--c-muted);margin-bottom:8px">Starter</div>
+        <div class="price-big">Gratis</div>
+        <div class="price-period">Para siempre</div>
+        <ul class="feature-list">
+          <li><span class="ok">✓</span> 5 cursos introductorios</li>
+          <li><span class="ok">✓</span> Foro de comunidad</li>
+          <li><span class="ok">✓</span> 1 lab básico incluido</li>
+          <li><span class="no">Labs avanzados</span></li>
+          <li><span class="no">Certificados</span></li>
+        </ul>
+        <button class="btn btn-ghost w-full mt-16" onclick="showSection('register')">Crear cuenta gratis</button>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">MÁS POPULAR</div>
+        <div style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--c-accent);margin-bottom:8px">Pro</div>
+        <div class="price-big" style="color:var(--c-accent)">$39</div>
+        <div class="price-period">/ mes · facturado anualmente</div>
+        <ul class="feature-list">
+          <li><span class="ok">✓</span> Acceso a todos los cursos</li>
+          <li><span class="ok">✓</span> Labs ilimitados</li>
+          <li><span class="ok">✓</span> Certificados descargables</li>
+          <li><span class="ok">✓</span> Sesiones en vivo mensuales</li>
+          <li><span class="ok">✓</span> Soporte prioritario</li>
+        </ul>
+        <button class="btn btn-primary w-full mt-16" onclick="showSection('checkout')">Comenzar Pro — $39/mes</button>
+      </div>
+      <div class="pricing-card">
+        <div style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--c-muted);margin-bottom:8px">Teams</div>
+        <div class="price-big">$29</div>
+        <div class="price-period">/ usuario/mes (mín. 5)</div>
+        <ul class="feature-list">
+          <li><span class="ok">✓</span> Todo en Pro</li>
+          <li><span class="ok">✓</span> Panel admin de equipo</li>
+          <li><span class="ok">✓</span> Mentorías dedicadas</li>
+          <li><span class="ok">✓</span> Reporting de progreso</li>
+          <li><span class="ok">✓</span> SSO / SAML</li>
+        </ul>
+        <button class="btn btn-ghost w-full mt-16">Contactar ventas</button>
+      </div>
+    </div>
+    <div class="sec-badges" style="justify-content:center;margin-top:36px">
+      <div class="sec-badge">🔒 SSL / TLS cifrado</div>
+      <div class="sec-badge">✓ GDPR compliant</div>
+      <div class="sec-badge">↩ 30 días de garantía</div>
+      <div class="sec-badge">🔐 Pagos PCI-DSS</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ DEMO -->
+<section style="padding:72px 0;background:var(--c-bg2)">
+  <div class="container" style="max-width:720px">
+    <div class="text-center mb-24">
+      <div class="section-tag">🧪 Prueba tu nivel</div>
+      <h2 class="section-title">Quiz de evaluación</h2>
+      <p class="section-sub">Responde y descubre qué curso te conviene.</p>
+    </div>
+    <div class="quiz-wrap" id="quiz-wrap">
+      <div id="quiz-q" style="font-size:15px;font-weight:600;margin-bottom:20px;line-height:1.5">
+        P1/3 — ¿Cuál de las siguientes técnicas se usa en un ataque de tipo "Living off the Land" (LotL)?
+      </div>
+      <div id="quiz-opts">
+        <div class="quiz-option" onclick="answerQuiz(this,false)"><div class="quiz-radio" id="qr0"></div>Explotar una vulnerabilidad 0-day</div>
+        <div class="quiz-option" onclick="answerQuiz(this,false)"><div class="quiz-radio" id="qr1"></div>Inyectar código malicioso en el bootloader</div>
+        <div class="quiz-option" onclick="answerQuiz(this,true)"><div class="quiz-radio" id="qr2"></div>Usar herramientas legítimas del SO (PowerShell, WMI)</div>
+        <div class="quiz-option" onclick="answerQuiz(this,false)"><div class="quiz-radio" id="qr3"></div>Realizar un ataque DDoS volumétrico</div>
+      </div>
+      <div id="quiz-feedback" style="display:none;margin-top:16px;padding:14px;border-radius:8px;font-size:14px"></div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /sec-home -->
+
+<!-- ========== CURSOS ========== -->
+<div id="sec-courses" class="tab-panel">
+<section style="padding:72px 0">
+  <div class="container">
+    <div class="section-tag">📚 Catálogo completo</div>
+    <h1 class="section-title">Todos los cursos</h1>
+    <p class="section-sub mb-24">48 cursos · Actualizado constantemente por expertos de la industria.</p>
+
+    <!-- SEARCH + FILTERS -->
+    <div class="flex-center gap-12 mb-24" style="flex-wrap:wrap">
+      <input type="text" placeholder="🔍  Buscar cursos..." style="max-width:360px" oninput="filterCourses(this.value)">
+      <select onchange="filterByLevel(this.value)">
+        <option value="">Todos los niveles</option>
+        <option value="intermedio">Intermedio</option>
+        <option value="avanzado">Avanzado</option>
+      </select>
+      <select>
+        <option>Precio: Todos</option>
+        <option>Gratis</option>
+        <option>De pago</option>
+      </select>
+      <select>
+        <option>Ordenar: Popularidad</option>
+        <option>Más nuevos</option>
+        <option>Precio: Menor</option>
+        <option>Mejor valorado</option>
+      </select>
+    </div>
+
+    <!-- CATEGORY TABS -->
+    <div class="tabs">
+      <button class="tab active" onclick="filterTab(this,'all')">Todos (48)</button>
+      <button class="tab" onclick="filterTab(this,'cyber')">🔴 Ciberseguridad (28)</button>
+      <button class="tab" onclick="filterTab(this,'ai')">🤖 Inteligencia Artificial (14)</button>
+      <button class="tab" onclick="filterTab(this,'cloud')">☁️ Cloud Security (6)</button>
+    </div>
+
+    <!-- COURSE GRID (8 cards) -->
+    <div class="grid-3" id="courses-grid">
+      <div class="course-card" data-cat="cyber" onclick="showSection('course-detail')">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#0f2027,#203a43)"><span class="icon">🔴</span></div>
+        <div class="cc-body">
+          <span class="course-tag tag-cyber">Ciberseguridad</span>
+          <div class="course-title">Ethical Hacking Avanzado: Red Team Profesional</div>
+          <div class="course-meta"><span class="meta-item"><span class="stars">★★★★★</span> 4.9</span><span class="meta-item">⏱ 42h</span></div>
+          <div class="price-row"><div><span class="price">$89</span><span class="price-old">$149</span></div><span class="badge-discount">-40%</span></div>
+        </div>
+      </div>
+      <div class="course-card" data-cat="ai" onclick="showSection('course-detail')">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#1a0533,#2d1b69)"><span class="icon">🤖</span></div>
+        <div class="cc-body">
+          <span class="course-tag tag-ai">IA</span>
+          <div class="course-title">Machine Learning para Detección de Amenazas</div>
+          <div class="course-meta"><span class="meta-item"><span class="stars">★★★★★</span> 4.8</span><span class="meta-item">⏱ 38h</span></div>
+          <div class="price-row"><div><span class="price">$99</span><span class="price-old">$179</span></div><span class="badge-discount">-45%</span></div>
+        </div>
+      </div>
+      <div class="course-card" data-cat="cyber" onclick="showSection('course-detail')">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#0d2b1e,#0f4c34)"><span class="icon">🛡️</span></div>
+        <div class="cc-body">
+          <span class="course-tag tag-cyber">Ciberseguridad</span>
+          <div class="course-title">SOC Analyst: Blue Team & Respuesta a Incidentes</div>
+          <div class="course-meta"><span class="meta-item"><span class="stars">★★★★☆</span> 4.7</span><span class="meta-item">⏱ 35h</span></div>
+          <div class="price-row"><div><span class="price">$79</span></div></div>
+        </div>
+      </div>
+      <div class="course-card" data-cat="ai" onclick="showSection('course-detail')">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#1a1a2e,#16213e)"><span class="icon">🧠</span></div>
+        <div class="cc-body">
+          <span class="course-tag tag-ai">IA</span>
+          <div class="course-title">LLMs y Seguridad: Ataques y Defensas con IA Generativa</div>
+          <div class="course-meta"><span class="meta-item"><span class="stars">★★★★★</span> 4.9</span><span class="meta-item">⏱ 28h</span></div>
+          <div class="price-row"><div><span class="price">$109</span></div></div>
+        </div>
+      </div>
+      <div class="course-card" data-cat="cloud" onclick="showSection('course-detail')">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#0c1445,#1e2a78)"><span class="icon">☁️</span></div>
+        <div class="cc-body">
+          <span class="course-tag tag-cyber">Cloud Security</span>
+          <div class="course-title">AWS Security Specialist: Arquitectura Zero Trust</div>
+          <div class="course-meta"><span class="meta-item"><span class="stars">★★★★★</span> 4.8</span><span class="meta-item">⏱ 32h</span></div>
+          <div class="price-row"><div><span class="price">$89</span></div></div>
+        </div>
+      </div>
+      <div class="course-card" data-cat="cyber" onclick="showSection('course-detail')">
+        <div class="course-thumb" style="background:linear-gradient(135deg,#2d1515,#4a1c1c)"><span class="icon">🦠</span></div>
+        <div class="cc-body">
+          <span class="course-tag tag-cyber">Ciberseguridad</span>
+          <div class="course-title">Análisis de Malware: Ingeniería Inversa Práctica</div>
+          <div class="course-meta"><span class="meta-item"><span class="stars">★★★★☆</span> 4.6</span><span class="meta-item">⏱ 45h</span></div>
+          <div class="price-row"><div><span class="price">$119</span><span class="price-old">$199</span></div><span class="badge-discount">-40%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:36px">
+      <button class="btn btn-ghost btn-lg">Cargar más cursos (42 restantes) ↓</button>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ========== COURSE DETAIL ========== -->
+<div id="sec-course-detail" class="tab-panel">
+<div class="detail-hero">
+  <div class="container">
+    <div style="font-size:13px;color:var(--c-muted);margin-bottom:16px">
+      <a href="#" onclick="showSection('home')">Inicio</a> › <a href="#" onclick="showSection('courses')">Cursos</a> › <span style="color:var(--c-text)">Ethical Hacking Avanzado</span>
+    </div>
+    <div class="detail-layout">
+      <div>
+        <span class="course-tag tag-cyber mb-16" style="display:inline-block">Ciberseguridad · Intermedio-Avanzado</span>
+        <h1 style="font-size:clamp(24px,4vw,38px);font-weight:800;line-height:1.2;margin-bottom:14px">Ethical Hacking Avanzado:<br>Red Team Profesional</h1>
+        <p style="font-size:16px;color:var(--c-muted);margin-bottom:20px;line-height:1.7">Domina técnicas ofensivas reales de Red Team: reconocimiento, explotación, post-explotación y evasión de defensas modernas. Preparación incluida para certificación OSCP.</p>
+        <div class="flex-center gap-16" style="flex-wrap:wrap;margin-bottom:20px;font-size:14px">
+          <span><span class="stars">★★★★★</span> <span class="fw-7">4.9</span> <span style="color:var(--c-muted)">(1,247 reseñas)</span></span>
+          <span style="color:var(--c-muted)">👨‍🎓 8,432 estudiantes</span>
+          <span style="color:var(--c-muted)">⏱ 42 horas de video</span>
+          <span style="color:var(--c-muted)">📅 Actualizado Marzo 2025</span>
+        </div>
+        <div class="flex-center gap-12">
+          <div class="avatar" style="background:rgba(0,212,255,.15);color:var(--c-accent);width:44px;height:44px">CM</div>
+          <div><span style="font-size:14px">Instructor: </span><span style="font-weight:600;color:var(--c-accent)">Carlos Mendoza</span><span style="font-size:13px;color:var(--c-muted)"> — OSCP · CEH · 15 años en Red Team</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<section style="padding:48px 0">
+  <div class="container">
+    <div class="detail-layout">
+      <div>
+        <!-- WHAT YOU LEARN -->
+        <div class="card mb-24" style="padding:28px">
+          <h2 style="font-size:18px;font-weight:700;margin-bottom:16px">🎯 Lo que aprenderás</h2>
+          <div class="grid-2" style="gap:10px">
+            <div style="display:flex;gap:8px;font-size:13px"><span style="color:var(--c-accent3);flex-shrink:0">✓</span>Reconocimiento pasivo y activo con OSINT</div>
+            <div style="display:flex;gap:8px;font-size:13px"><span style="color:var(--c-accent3);flex-shrink:0">✓</span>Explotación con Metasploit y exploits manuales</div>
+            <div style="display:flex;gap:8px;font-size:13px"><span style="color:var(--c-accent3);flex-shrink:0">✓</span>Post-explotación y pivoting en redes internas</div>
+            <div style="display:flex;gap:8px;font-size:13px"><span style="color:var(--c-accent3);flex-shrink:0">✓</span>Evasión de AV/EDR con técnicas modernas</div>
+            <div style="display:flex;gap:8px;font-size:13px"><span style="color:var(--c-accent3);flex-shrink:0">✓</span>Ataques a Active Directory (Kerberoasting, DCSync)</div>
+            <div style="display:flex;gap:8px;font-size:13px"><span style="color:var(--c-accent3);flex-shrink:0">✓</span>Elaboración de informes ejecutivos de pentest</div>
+          </div>
+        </div>
+        <!-- SYLLABUS ACCORDION -->
+        <h2 style="font-size:18px;font-weight:700;margin-bottom:16px">📋 Temario del curso</h2>
+        <div id="syllabus">
+          <div class="accord-item">
+            <div class="accord-head" onclick="toggleAccord(this)"><span>Módulo 1 — Fundamentos y Metodología Red Team</span><span class="accord-icon">+</span></div>
+            <div class="accord-body"><p>Metodologías PTES y OWASP Testing Guide. Fases de un red team engagement. Herramientas esenciales: Kali Linux, Burp Suite, Nmap. <strong>5 clases · 3h 20min</strong></p></div>
+          </div>
+          <div class="accord-item">
+            <div class="accord-head" onclick="toggleAccord(this)"><span>Módulo 2 — Reconocimiento y OSINT</span><span class="accord-icon">+</span></div>
+            <div class="accord-body"><p>Shodan, Maltego, theHarvester. DNS enumeration, subdomain discovery. Ingeniería social y análisis de redes sociales para vectores de ataque. <strong>7 clases · 5h 10min</strong></p></div>
+          </div>
+          <div class="accord-item">
+            <div class="accord-head" onclick="toggleAccord(this)"><span>Módulo 3 — Explotación de Vulnerabilidades</span><span class="accord-icon">+</span></div>
+            <div class="accord-body"><p>Metasploit Framework avanzado. Vulnerabilidades web: SQLi, XSS, SSRF, IDOR. Explotación manual sin herramientas automatizadas. Buffer overflows en x86/x64. <strong>12 clases · 9h 45min</strong></p></div>
+          </div>
+          <div class="accord-item">
+            <div class="accord-head" onclick="toggleAccord(this)"><span>Módulo 4 — Active Directory Attacks</span><span class="accord-icon">+</span></div>
+            <div class="accord-body"><p>BloodHound para mapeo de AD. Kerberoasting, AS-REP Roasting, Pass-the-Hash, DCSync. Persistence y Golden Tickets. Lab completo con entorno AD simulado. <strong>10 clases · 8h 30min</strong></p></div>
+          </div>
+          <div class="accord-item">
+            <div class="accord-head" onclick="toggleAccord(this)"><span>Módulo 5 — Evasión y Reporting</span><span class="accord-icon">+</span></div>
+            <div class="accord-body"><p>Bypassing Windows Defender, CrowdStrike y SentinelOne. AMSI bypass. Custom shellcode. Redacción de informes técnicos y ejecutivos. <strong>8 clases · 6h 20min</strong></p></div>
+          </div>
+        </div>
+        <!-- INSTRUCTOR -->
+        <div class="card mt-24" style="padding:24px">
+          <h2 style="font-size:18px;font-weight:700;margin-bottom:16px">👨‍🏫 Tu instructor</h2>
+          <div class="flex-center gap-16" style="align-items:flex-start">
+            <div class="avatar" style="background:linear-gradient(135deg,var(--c-accent),var(--c-accent2));width:72px;height:72px;font-size:22px;flex-shrink:0">CM</div>
+            <div>
+              <div style="font-weight:700;font-size:16px;margin-bottom:4px">Carlos Mendoza</div>
+              <div style="color:var(--c-accent);font-size:13px;margin-bottom:8px">OSCP · CEH · CISSP · Ex-NSA Contractor</div>
+              <div style="font-size:13px;color:var(--c-muted);line-height:1.7">15 años liderando operaciones de Red Team para Fortune 500, agencias gubernamentales y banca internacional. Ha descubierto más de 80 CVEs. Conferenciante habitual en DEF CON y Black Hat.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- STICKY BUY CARD -->
+      <div>
+        <div class="sticky-card">
+          <div class="sticky-img">🔴</div>
+          <div class="sticky-card-body">
+            <div style="font-size:32px;font-weight:800;margin-bottom:4px">$89 <span style="font-size:18px;text-decoration:line-through;color:var(--c-muted);font-weight:400">$149</span></div>
+            <div style="color:var(--c-danger);font-size:13px;font-weight:600;margin-bottom:16px">⏰ Oferta termina en 2 días</div>
+            <button class="btn btn-primary btn-lg w-full mb-8" onclick="showSection('checkout')">Comprar ahora — $89</button>
+            <button class="btn btn-ghost w-full mb-16">Agregar a lista de deseos</button>
+            <div class="text-center text-sm text-muted mb-16">Garantía de devolución 30 días</div>
+            <div style="font-size:13px;color:var(--c-muted)">
+              <div class="flex-center gap-8 mb-8"><span>✓</span> 42 horas de video on-demand</div>
+              <div class="flex-center gap-8 mb-8"><span>✓</span> 15 laboratorios interactivos</div>
+              <div class="flex-center gap-8 mb-8"><span>✓</span> Certificado de finalización</div>
+              <div class="flex-center gap-8 mb-8"><span>✓</span> Acceso de por vida</div>
+              <div class="flex-center gap-8"><span>✓</span> Acceso en móvil y desktop</div>
+            </div>
+            <div class="pay-icons">
+              <span class="pay-icon">VISA</span>
+              <span class="pay-icon">MC</span>
+              <span class="pay-icon">PAYPAL</span>
+              <span class="pay-icon">STRIPE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ========== BLOG ========== -->
+<div id="sec-blog" class="tab-panel">
+<section style="padding:72px 0">
+  <div class="container">
+    <div class="section-tag">📝 Blog & Recursos</div>
+    <h1 class="section-title mb-8">Conocimiento en ciberseguridad e IA</h1>
+    <p class="section-sub mb-32">Artículos técnicos, tutoriales y análisis de tendencias escritos por expertos de la industria.</p>
+    <!-- SEO optimized articles -->
+    <div class="grid-3">
+      <div class="blog-card">
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#0f2027,#203a43)">🔴</div>
+        <div class="blog-body">
+          <div class="blog-tag">Hacking Ético</div>
+          <h2 class="blog-title">Técnicas de Kerberoasting en 2025: Cómo detectar y prevenir ataques a Active Directory</h2>
+          <p class="blog-excerpt">Análisis detallado de los vectores de ataque más usados contra servicios Kerberos en entornos Windows modernos...</p>
+          <div class="blog-foot"><span>Carlos Mendoza</span><span>15 Abr 2025 · 12 min</span></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#1a0533,#2d1b69)">🧠</div>
+        <div class="blog-body">
+          <div class="blog-tag">IA & Seguridad</div>
+          <h2 class="blog-title">Prompt Injection y LLMs: Los nuevos vectores de ataque que todo profesional debe conocer</h2>
+          <p class="blog-excerpt">Los Large Language Models abren superficies de ataque radicalmente nuevas. Exploramos los más críticos...</p>
+          <div class="blog-foot"><span>Ana Torres</span><span>8 Abr 2025 · 9 min</span></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#0d2b1e,#0f4c34)">🛡️</div>
+        <div class="blog-body">
+          <div class="blog-tag">Blue Team</div>
+          <h2 class="blog-title">Construir un SIEM casero con Elastic Stack: Guía completa para SOC analistas</h2>
+          <p class="blog-excerpt">Tutorial paso a paso para montar tu propio entorno de monitorización con Elasticsearch, Logstash y Kibana...</p>
+          <div class="blog-foot"><span>Luis García</span><span>1 Abr 2025 · 18 min</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ========== LOGIN ========== -->
+<div id="sec-login" class="tab-panel">
+<section style="padding:80px 0;min-height:80vh;display:flex;align-items:center">
+  <div class="container" style="max-width:420px">
+    <div class="card" style="padding:36px">
+      <div class="text-center mb-24">
+        <div style="font-size:32px;margin-bottom:8px">🛡️</div>
+        <h1 style="font-size:22px;font-weight:700">Bienvenido de vuelta</h1>
+        <p style="color:var(--c-muted);font-size:14px">Inicia sesión en tu cuenta</p>
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" placeholder="tucorreo@empresa.com">
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <div class="flex-center justify-between mb-16" style="font-size:13px">
+        <div class="checkbox-row"><input type="checkbox"><label>Recordarme</label></div>
+        <a href="#" style="color:var(--c-accent)">¿Olvidaste tu contraseña?</a>
+      </div>
+      <button class="btn btn-primary w-full btn-lg mb-12" onclick="showSection('dashboard')">Iniciar sesión</button>
+      <div style="text-align:center;font-size:13px;color:var(--c-muted);margin-bottom:16px">O continuar con</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+        <button class="btn btn-ghost">🔵 Google</button>
+        <button class="btn btn-ghost">⚫ GitHub</button>
+      </div>
+      <div style="text-align:center;font-size:13px;color:var(--c-muted)">¿No tienes cuenta? <a href="#" onclick="showSection('register')" style="color:var(--c-accent)">Regístrate gratis</a></div>
+      <div class="sec-badges mt-16" style="justify-content:center">
+        <div class="sec-badge" style="font-size:11px">🔒 Cifrado TLS 1.3</div>
+        <div class="sec-badge" style="font-size:11px">✓ 2FA disponible</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ========== REGISTER ========== -->
+<div id="sec-register" class="tab-panel">
+<section style="padding:80px 0;min-height:80vh;display:flex;align-items:center">
+  <div class="container" style="max-width:480px">
+    <div class="card" style="padding:36px">
+      <div class="text-center mb-24">
+        <div style="font-size:32px;margin-bottom:8px">🚀</div>
+        <h1 style="font-size:22px;font-weight:700">Crea tu cuenta gratis</h1>
+        <p style="color:var(--c-muted);font-size:14px">Sin tarjeta de crédito. Accede a 5 cursos inmediatamente.</p>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label>Nombre</label><input type="text" placeholder="Ana"></div>
+        <div class="form-group"><label>Apellido</label><input type="text" placeholder="García"></div>
+      </div>
+      <div class="form-group"><label>Email profesional</label><input type="email" placeholder="ana@empresa.com"></div>
+      <div class="form-group"><label>Contraseña</label><input type="password" placeholder="Mínimo 8 caracteres" id="reg-pass" oninput="checkPass(this.value)"></div>
+      <div id="pass-strength" style="height:4px;border-radius:2px;background:var(--c-border);margin-bottom:16px;transition:all .3s"><div id="pass-bar" style="height:100%;width:0%;border-radius:2px;background:var(--c-danger);transition:all .3s"></div></div>
+      <div class="form-group">
+        <label>Nivel profesional</label>
+        <select><option>Selecciona tu nivel</option><option>Junior (0-2 años)</option><option>Intermedio (2-5 años)</option><option>Senior (5+ años)</option></select>
+      </div>
+      <div class="checkbox-row mb-16"><input type="checkbox"><span>Acepto los <a href="#" style="color:var(--c-accent)">Términos de Servicio</a> y <a href="#" style="color:var(--c-accent)">Política de Privacidad</a> (GDPR)</span></div>
+      <button class="btn btn-primary w-full btn-lg mb-12">Crear cuenta gratuita →</button>
+      <div style="text-align:center;font-size:13px;color:var(--c-muted)">¿Ya tienes cuenta? <a href="#" onclick="showSection('login')" style="color:var(--c-accent)">Inicia sesión</a></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ========== CHECKOUT ========== -->
+<div id="sec-checkout" class="tab-panel">
+<section style="padding:72px 0">
+  <div class="container" style="max-width:860px">
+    <h1 style="font-size:26px;font-weight:700;margin-bottom:32px">💳 Proceso de compra</h1>
+    <!-- STEPS -->
+    <div class="steps mb-32">
+      <div class="step"><div class="step-num done">✓</div><div class="step-label">Cuenta</div></div>
+      <div class="step"><div class="step-num active">2</div><div class="step-label">Pago</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-label">Confirmación</div></div>
+    </div>
+    <div class="grid-2" style="align-items:start;gap:32px">
+      <!-- PAYMENT FORM -->
+      <div>
+        <div class="card" style="padding:28px;margin-bottom:20px">
+          <h2 style="font-size:16px;font-weight:600;margin-bottom:20px">Método de pago</h2>
+          <div class="tabs mb-16">
+            <button class="tab active">💳 Tarjeta</button>
+            <button class="tab">🅿 PayPal</button>
+            <button class="tab">₿ Cripto</button>
+          </div>
+          <div class="form-group"><label>Titular de la tarjeta</label><input type="text" placeholder="Ana García López"></div>
+          <div class="form-group"><label>Número de tarjeta</label><input type="text" placeholder="4242 4242 4242 4242" maxlength="19"></div>
+          <div class="grid-2">
+            <div class="form-group"><label>Vencimiento</label><input type="text" placeholder="MM/AA"></div>
+            <div class="form-group"><label>CVV</label><input type="text" placeholder="123" maxlength="4"></div>
+          </div>
+          <div class="alert"><span>🔒</span> Pago procesado de forma segura por Stripe. Nunca almacenamos datos de tarjeta.</div>
+          <button class="btn btn-primary w-full btn-lg" onclick="completeCheckout()">Confirmar pago — $89.00</button>
+        </div>
+        <div class="sec-badges">
+          <div class="sec-badge">🔒 PCI-DSS nivel 1</div>
+          <div class="sec-badge">✓ 3D Secure</div>
+          <div class="sec-badge">↩ 30 días garantía</div>
+        </div>
+      </div>
+      <!-- ORDER SUMMARY -->
+      <div>
+        <div class="card" style="padding:24px">
+          <h2 style="font-size:15px;font-weight:600;margin-bottom:16px">Resumen del pedido</h2>
+          <div class="flex-center gap-12 mb-16" style="align-items:flex-start">
+            <div style="width:56px;height:56px;background:linear-gradient(135deg,#0f2027,#203a43);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🔴</div>
+            <div style="font-size:13px"><div style="font-weight:600;margin-bottom:4px">Ethical Hacking Avanzado</div><div style="color:var(--c-muted)">Acceso de por vida · Certificado</div></div>
+          </div>
+          <div class="divider" style="margin:16px 0"></div>
+          <div class="flex-center justify-between mb-8 text-sm"><span style="color:var(--c-muted)">Subtotal</span><span>$149.00</span></div>
+          <div class="flex-center justify-between mb-8 text-sm"><span style="color:var(--c-muted)">Descuento (40%)</span><span style="color:var(--c-accent3)">-$60.00</span></div>
+          <div class="flex-center justify-between mb-16 text-sm"><span style="color:var(--c-muted)">IVA (0% — formación)</span><span>$0.00</span></div>
+          <div class="divider" style="margin:0 0 16px"></div>
+          <div class="flex-center justify-between"><span style="font-weight:700">Total</span><span style="font-size:22px;font-weight:800;color:var(--c-accent)">$89.00</span></div>
+          <div class="form-group mt-16"><label>Cupón de descuento</label>
+            <div class="flex-center gap-8"><input type="text" placeholder="CYBERAI25"><button class="btn btn-ghost" style="white-space:nowrap">Aplicar</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SUCCESS MODAL (inline) -->
+    <div class="modal-wrap" id="success-modal">
+      <div class="modal-inner text-center">
+        <div style="font-size:64px;margin-bottom:16px">🎉</div>
+        <h2 style="font-size:22px;font-weight:700;margin-bottom:8px">¡Compra completada!</h2>
+        <p style="color:var(--c-muted);font-size:14px;margin-bottom:24px">Recibirás un email de confirmación en breve. Tu curso ya está disponible en tu dashboard.</p>
+        <button class="btn btn-primary btn-lg" onclick="showSection('dashboard')">Ir a mi Dashboard →</button>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ========== DASHBOARD ========== -->
+<div id="sec-dashboard" class="tab-panel">
+<section style="padding:48px 0">
+  <div class="container">
+    <div class="flex-center justify-between mb-32" style="flex-wrap:wrap;gap:12px">
+      <div>
+        <h1 style="font-size:24px;font-weight:700">👋 Hola, Ana García</h1>
+        <p style="color:var(--c-muted);font-size:14px">Continúa donde lo dejaste</p>
+      </div>
+      <div class="flex-center gap-12">
+        <button class="btn btn-ghost">🔔 Notificaciones</button>
+        <button class="btn btn-primary" onclick="showSection('courses')">+ Nuevo curso</button>
+      </div>
+    </div>
+    <!-- STATS ROW -->
+    <div class="grid-4 mb-32">
+      <div class="card" style="text-align:center;padding:20px">
+        <div style="font-size:28px;font-weight:800;color:var(--c-accent)">3</div>
+        <div style="font-size:12px;color:var(--c-muted);margin-top:4px">Cursos activos</div>
+      </div>
+      <div class="card" style="text-align:center;padding:20px">
+        <div style="font-size:28px;font-weight:800;color:var(--c-accent2)">68%</div>
+        <div style="font-size:12px;color:var(--c-muted);margin-top:4px">Progreso promedio</div>
+      </div>
+      <div class="card" style="text-align:center;padding:20px">
+        <div style="font-size:28px;font-weight:800;color:var(--c-accent3)">2</div>
+        <div style="font-size:12px;color:var(--c-muted);margin-top:4px">Certificados</div>
+      </div>
+      <div class="card" style="text-align:center;padding:20px">
+        <div style="font-size:28px;font-weight:800;color:var(--c-warn)">14</div>
+        <div style="font-size:12px;color:var(--c-muted);margin-top:4px">Días de streak</div>
+      </div>
+    </div>
+    <div class="dash-layout">
+      <!-- SIDEBAR -->
+      <div class="dash-sidebar">
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--c-muted);margin-bottom:12px">Navegación</div>
+        <div class="dash-nav">
+          <a href="#" class="active">📊 Mi progreso</a>
+          <a href="#">📚 Mis cursos</a>
+          <a href="#">🏅 Certificados</a>
+          <a href="#">🔬 Laboratorios</a>
+          <a href="#">💬 Foro</a>
+          <a href="#">⚙️ Configuración</a>
+        </div>
+        <!-- CERT BADGE -->
+        <div class="cert-badge mt-24">
+          <div style="font-size:28px;margin-bottom:8px">🏆</div>
+          <div style="font-size:13px;font-weight:700;color:var(--c-warn)">Certificado disponible</div>
+          <div style="font-size:12px;color:var(--c-muted);margin:6px 0 12px">Análisis de Malware</div>
+          <button class="btn btn-ghost" style="width:100%;font-size:12px">Descargar PDF</button>
+        </div>
+      </div>
+      <!-- MAIN CONTENT -->
+      <div>
+        <h2 style="font-size:16px;font-weight:600;margin-bottom:16px">Continuar aprendiendo</h2>
+        <!-- Course progress cards -->
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card" style="padding:20px">
+            <div class="flex-center justify-between mb-8" style="flex-wrap:wrap;gap:8px">
+              <div class="flex-center gap-12">
+                <span style="font-size:28px">🔴</span>
+                <div>
+                  <div style="font-weight:600;font-size:14px">Ethical Hacking Avanzado</div>
+                  <div style="font-size:12px;color:var(--c-muted)">Módulo 3 · Clase 7 de 12</div>
+                </div>
+              </div>
+              <button class="btn btn-primary" style="font-size:13px;padding:8px 16px">▶ Continuar</button>
+            </div>
+            <div class="flex-center justify-between mb-8" style="font-size:12px"><span style="color:var(--c-muted)">Progreso</span><span style="color:var(--c-accent)">78%</span></div>
+            <div class="prog-bar-bg"><div class="prog-bar" style="width:78%"></div></div>
+          </div>
+          <div class="card" style="padding:20px">
+            <div class="flex-center justify-between mb-8" style="flex-wrap:wrap;gap:8px">
+              <div class="flex-center gap-12">
+                <span style="font-size:28px">🤖</span>
+                <div>
+                  <div style="font-weight:600;font-size:14px">ML para Detección de Amenazas</div>
+                  <div style="font-size:12px;color:var(--c-muted)">Módulo 2 · Clase 4 de 9</div>
+                </div>
+              </div>
+              <button class="btn btn-primary" style="font-size:13px;padding:8px 16px">▶ Continuar</button>
+            </div>
+            <div class="flex-center justify-between mb-8" style="font-size:12px"><span style="color:var(--c-muted)">Progreso</span><span style="color:var(--c-accent2)">45%</span></div>
+            <div class="prog-bar-bg"><div class="prog-bar" style="width:45%;background:linear-gradient(90deg,var(--c-accent2),#c084fc)"></div></div>
+          </div>
+          <div class="card" style="padding:20px">
+            <div class="flex-center justify-between mb-8" style="flex-wrap:wrap;gap:8px">
+              <div class="flex-center gap-12">
+                <span style="font-size:28px">🦠</span>
+                <div>
+                  <div style="font-weight:600;font-size:14px">Análisis de Malware</div>
+                  <div style="font-size:12px;color:var(--c-muted)">Módulo 5 · Clase 11 de 12 — ¡Casi!</div>
+                </div>
+              </div>
+              <button class="btn btn-green" style="font-size:13px;padding:8px 16px;border:none;color:#fff">▶ Finalizar</button>
+            </div>
+            <div class="flex-center justify-between mb-8" style="font-size:12px"><span style="color:var(--c-muted)">Progreso</span><span style="color:var(--c-accent3)">92%</span></div>
+            <div class="prog-bar-bg"><div class="prog-bar" style="width:92%;background:linear-gradient(90deg,var(--c-accent3),#34d399)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ========== ABOUT / TECH / SEO ========== -->
+<div id="sec-about" class="tab-panel">
+<section style="padding:72px 0">
+  <div class="container">
+    <div class="section-tag">⚙️ Stack técnico & Arquitectura</div>
+    <h1 class="section-title mb-24">Tecnología que potencia la plataforma</h1>
+    <div class="grid-3 mb-32">
+      <div class="card card-feature">
+        <div class="feature-icon fi-cyan">⚛️</div>
+        <div style="font-weight:600;margin-bottom:8px">Frontend</div>
+        <div style="font-size:13px;color:var(--c-muted);line-height:1.8">Next.js 14 (App Router) · TypeScript · Tailwind CSS · React Query · Zustand</div>
+        <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:4px">
+          <span class="chip">React</span><span class="chip">Next.js</span><span class="chip">TypeScript</span>
+        </div>
+      </div>
+      <div class="card card-feature">
+        <div class="feature-icon fi-purple">🔧</div>
+        <div style="font-weight:600;margin-bottom:8px">Backend</div>
+        <div style="font-size:13px;color:var(--c-muted);line-height:1.8">Node.js + Fastify · Python (FastAPI para ML) · Redis para caché · Bull para colas</div>
+        <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:4px">
+          <span class="chip">Node.js</span><span class="chip">FastAPI</span><span class="chip">Redis</span>
+        </div>
+      </div>
+      <div class="card card-feature">
+        <div class="feature-icon fi-green">🗄️</div>
+        <div style="font-weight:600;margin-bottom:8px">Base de datos</div>
+        <div style="font-size:13px;color:var(--c-muted);line-height:1.8">PostgreSQL (principal) · MongoDB (contenido) · Elasticsearch (búsqueda) · S3 (videos)</div>
+        <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:4px">
+          <span class="chip">PostgreSQL</span><span class="chip">S3</span><span class="chip">Elastic</span>
+        </div>
+      </div>
+      <div class="card card-feature">
+        <div class="feature-icon fi-amber">💳</div>
+        <div style="font-weight:600;margin-bottom:8px">Pagos</div>
+        <div style="font-size:13px;color:var(--c-muted);line-height:1.8">Stripe (tarjetas + Apple/Google Pay) · PayPal · Webhooks para confirmación · PCI-DSS nivel 1</div>
+      </div>
+      <div class="card card-feature">
+        <div class="feature-icon fi-cyan">🔐</div>
+        <div style="font-weight:600;margin-bottom:8px">Seguridad</div>
+        <div style="font-size:13px;color:var(--c-muted);line-height:1.8">JWT + Refresh tokens · TOTP 2FA · bcrypt passwords · CSP headers · Rate limiting · WAF</div>
+      </div>
+      <div class="card card-feature">
+        <div class="feature-icon fi-purple">☁️</div>
+        <div style="font-weight:600;margin-bottom:8px">Infraestructura</div>
+        <div style="font-size:13px;color:var(--c-muted);line-height:1.8">AWS (ECS Fargate) · CDN CloudFront · CI/CD GitHub Actions · Terraform IaC · Monitoring: DataDog</div>
+      </div>
+    </div>
+
+    <!-- SEO META EXAMPLES -->
+    <h2 style="font-size:20px;font-weight:700;margin-bottom:16px">🔍 Optimización SEO</h2>
+    <div class="card" style="padding:24px;margin-bottom:20px;font-family:monospace;font-size:13px;line-height:1.8">
+      <div style="color:var(--c-accent3)">&lt;!-- Meta tags optimizados por página --&gt;</div>
+      <div style="color:var(--c-muted)">&lt;title&gt;<span style="color:var(--c-text)">Curso Ethical Hacking Avanzado 2025 | CyberAI Academy</span>&lt;/title&gt;</div>
+      <div style="color:var(--c-muted)">&lt;meta name="description" content="<span style="color:var(--c-text)">Aprende Red Team profesional con 42h de video, 15 labs y certificación OSCP. Más de 8,400 alumnos. Garantía 30 días.</span>"&gt;</div>
+      <div style="color:var(--c-muted)">&lt;meta property="og:type" content="<span style="color:var(--c-text)">course</span>"&gt;</div>
+      <div style="color:var(--c-muted)">&lt;link rel="canonical" href="<span style="color:var(--c-accent)">https://cyberaiacademy.com/cursos/ethical-hacking-avanzado</span>"&gt;</div>
+      <div style="color:var(--c-muted)">&lt;script type="application/ld+json"&gt;<span style="color:var(--c-text)">{"@type":"Course","name":"Ethical Hacking Avanzado","provider":{"@type":"Organization","name":"CyberAI Academy"}}</span>&lt;/script&gt;</div>
+    </div>
+
+    <!-- BENCHMARK -->
+    <h2 style="font-size:20px;font-weight:700;margin-bottom:16px">📊 Benchmark de referencia</h2>
+    <div class="grid-3">
+      <div class="card" style="padding:20px">
+        <div style="font-weight:700;font-size:15px;margin-bottom:6px;color:var(--c-accent)">Offensive Security (OffSec)</div>
+        <div style="font-size:13px;color:var(--c-muted);line-height:1.7">Referente en labs reales y certificaciones como OSCP. Replicamos: entornos de máquinas vulnerables y exámenes prácticos de 24h.</div>
+      </div>
+      <div class="card" style="padding:20px">
+        <div style="font-weight:700;font-size:15px;margin-bottom:6px;color:var(--c-accent2)">Coursera / deeplearning.ai</div>
+        <div style="font-size:13px;color:var(--c-muted);line-height:1.7">Cursos de IA de alta calidad con instructores top. Replicamos: estructura de módulos progresivos, quizzes automáticos y certificados verificables.</div>
+      </div>
+      <div class="card" style="padding:20px">
+        <div style="font-weight:700;font-size:15px;margin-bottom:6px;color:var(--c-accent3)">TryHackMe</div>
+        <div style="font-size:13px;color:var(--c-muted);line-height:1.7">UX gamificado con paths y streaks. Replicamos: sistema de puntos, leaderboards, rutas de aprendizaje personalizadas y comunidad activa.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><div class="logo-icon">🛡️</div><span>CyberAI <span style="color:var(--c-accent)">Academy</span></span></div>
+        <p>Formación de élite en Ciberseguridad e Inteligencia Artificial para profesionales que quieren marcar la diferencia.</p>
+        <div class="sec-badges mt-16">
+          <div class="sec-badge" style="font-size:11px">GDPR</div>
+          <div class="sec-badge" style="font-size:11px">ISO 27001</div>
+          <div class="sec-badge" style="font-size:11px">SOC 2</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Plataforma</h4>
+        <a href="#">Cursos</a><a href="#">Laboratorios</a><a href="#">Certificados</a><a href="#">Blog</a><a href="#">Para Empresas</a>
+      </div>
+      <div class="footer-col">
+        <h4>Soporte</h4>
+        <a href="#">Centro de ayuda</a><a href="#">Contacto</a><a href="#">Foro</a><a href="#">Status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Cookies</a><a href="#">GDPR</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CyberAI Academy. Todos los derechos reservados.</span>
+      <span>Hecho con ❤️ para la comunidad de seguridad hispanohablante</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---- SECTION NAVIGATION ----
+function showSection(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  const t = document.getElementById('sec-'+id);
+  if(t){t.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+}
+
+// ---- ANIMATE PROGRESS BARS (hero) ----
+setTimeout(()=>{
+  const pb1=document.getElementById('pb1');
+  const pb2=document.getElementById('pb2');
+  const pb3=document.getElementById('pb3');
+  if(pb1)pb1.style.width='78%';
+  if(pb2)pb2.style.width='45%';
+  if(pb3)pb3.style.width='92%';
+},400);
+
+// ---- QUIZ ----
+let quizDone = false;
+function answerQuiz(el, correct) {
+  if(quizDone) return;
+  quizDone = true;
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach(o => { o.style.pointerEvents='none'; });
+  if(correct){
+    el.classList.add('correct');
+    el.querySelector('.quiz-radio').style.background='var(--c-accent3)';
+    el.querySelector('.quiz-radio').style.borderColor='var(--c-accent3)';
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display='block';
+    fb.style.background='rgba(16,185,129,.08)';
+    fb.style.border='1px solid rgba(16,185,129,.3)';
+    fb.style.color='var(--c-accent3)';
+    fb.innerHTML='✅ ¡Correcto! Los ataques LotL usan herramientas legítimas del SO para evadir detección. <strong>Siguiente pregunta en el curso ↗</strong>';
+  } else {
+    el.classList.add('wrong');
+    opts.forEach(o => {
+      if(o.onclick.toString().includes('true')) { o.classList.add('correct'); o.querySelector('.quiz-radio').style.background='var(--c-accent3)'; }
+    });
+    const fb = document.getElementById('quiz-feedback');
+    fb.style.display='block';
+    fb.style.background='rgba(239,68,68,.06)';
+    fb.style.border='1px solid rgba(239,68,68,.25)';
+    fb.style.color='#fca5a5';
+    fb.innerHTML='❌ No exactamente. La respuesta correcta está marcada en verde. ¡Aprende más en el curso de Red Team!';
+  }
+  setTimeout(()=>{ quizDone=false; },3000);
+}
+
+// ---- ACCORDION ----
+function toggleAccord(head) {
+  const body = head.nextElementSibling;
+  const icon = head.querySelector('.accord-icon');
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.accord-body').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.accord-icon').forEach(i=>i.classList.remove('open'));
+  if(!isOpen){ body.classList.add('open'); icon.classList.add('open'); }
+}
+
+// ---- PASSWORD STRENGTH ----
+function checkPass(v){
+  const bar=document.getElementById('pass-bar');
+  if(!bar)return;
+  let s=0;
+  if(v.length>=8)s+=25;
+  if(/[A-Z]/.test(v))s+=25;
+  if(/[0-9]/.test(v))s+=25;
+  if(/[^a-zA-Z0-9]/.test(v))s+=25;
+  bar.style.width=s+'%';
+  bar.style.background=s<50?'var(--c-danger)':s<75?'var(--c-warn)':'var(--c-accent3)';
+}
+
+// ---- TABS ----
+function filterTab(el, cat) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const cards = document.querySelectorAll('#courses-grid .course-card');
+  cards.forEach(c => {
+    if(cat==='all'||c.dataset.cat===cat) c.style.display='block';
+    else c.style.display='none';
+  });
+}
+function filterCourses(q) {
+  const cards = document.querySelectorAll('#courses-grid .course-card');
+  cards.forEach(c => {
+    const t = c.querySelector('.course-title');
+    if(!t)return;
+    c.style.display = t.textContent.toLowerCase().includes(q.toLowerCase()) ? 'block' : 'none';
+  });
+}
+function filterByLevel(v){ /* extensible */ }
+
+// ---- CHECKOUT ----
+function completeCheckout(){
+  document.getElementById('success-modal').classList.add('open');
+  document.getElementById('success-modal').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ---- PLAY DEMO ----
+function playDemo(){
+  alert('🎥 Demo: Laboratorio de Ethical Hacking — Módulo 1 en acceso libre.\n\nEn la web real, esto abriría un modal con video de preview.');
+}
+</script>
+</body>
+</html>
